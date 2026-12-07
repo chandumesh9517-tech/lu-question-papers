@@ -74,10 +74,7 @@
             class="btn-tactile px-3.5 py-1.5 text-xs font-semibold rounded-lg text-[#6E5E42] hover:text-[#2C2416]">
             LU Syllabus
           </button>
-          <button id="nav-admin" type="button"
-            class="btn-tactile px-3.5 py-1.5 text-xs font-semibold rounded-lg text-[#6E5E42] hover:text-[#2C2416]">
-            Admin Upload
-          </button>
+
         </div>
       </div>
     </div>
@@ -103,10 +100,10 @@
               Search by subject name, paper code, course, or year and download clean PDFs anytime.
             </p>
           </div>
-          <a href="mailto:music.area32@gmail.com?subject=LU%20Question%20Paper%20Request&body=Subject%20Name%3A%0ACourse%20%26%20Semester%3A%0AYear%3A%0A"
+          <button id="btn-open-request" type="button"
             class="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FFFEFA] hover:bg-[#FAF0CC] text-[#734712] border border-[#DFC98E] text-xs font-semibold shadow-xs shrink-0">
             Request a Paper (Email)
-          </a>
+          </button>
         </div>
 
         <div class="mt-5 flex flex-col sm:flex-row gap-2.5">
@@ -181,10 +178,10 @@
         <p class="font-serif-classic text-base font-semibold text-[#2C2416]" id="empty-title">No question papers published yet</p>
         <p class="text-xs text-[#75664B]" id="empty-subtitle">Question papers will appear here as soon as they are uploaded.</p>
         <div>
-          <a href="mailto:music.area32@gmail.com?subject=LU%20Question%20Paper%20Request"
+          <button id="btn-empty-request" type="button"
             class="btn-tactile inline-block px-4 py-2 rounded-xl bg-[#FAF0CC] hover:bg-[#F3E2A6] text-[#734712] text-xs font-semibold border border-[#E9D594]">
             Request this paper via Email
-          </a>
+          </button>
         </div>
       </div>
     </section>
@@ -279,9 +276,7 @@
               Only your authorized Admin email can sign in to upload or delete PDFs.
             </p>
           </div>
-          <span id="sb-status-pill" class="shrink-0 text-[10px] font-semibold px-2.5 py-1 rounded-full bg-[#F5EDD4] text-[#734712]">
-            Not Connected
-          </span>
+
         </div>
 
         <div id="login-feedback" class="hidden p-3 rounded-xl text-xs font-medium leading-relaxed border"></div>
@@ -289,7 +284,7 @@
         <form id="admin-login-form" class="space-y-3">
           <div>
             <label for="admin-email" class="block text-xs font-semibold text-[#4A3D28] mb-1">Admin Email</label>
-            <input id="admin-email" type="email" required placeholder="your-email@gmail.com"
+            <input id="admin-email" type="email" required placeholder="Enter admin email"
               class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#E5D6AC] bg-[#FEFBF0] focus:outline-none focus:ring-2 focus:ring-[#8C5A1B]/30" />
           </div>
           <div>
@@ -432,7 +427,7 @@
             <div class="flex items-center justify-between">
               <div>
                 <h2 class="font-serif-classic text-lg font-bold text-[#2C2416]">Manage Question Papers</h2>
-                <p class="text-xs text-[#75664B]">Live papers stored in your Supabase archive</p>
+                <p class="text-xs text-[#75664B]">Published papers in archive</p>
               </div>
               <span id="admin-paper-count" class="text-xs font-semibold text-[#734712] bg-[#FAF0CC] px-2.5 py-1 rounded-full border border-[#E9D594]">0 papers</span>
             </div>
@@ -463,9 +458,14 @@
   <footer class="border-t border-[#EDE2C4] bg-[#FFFEFA]/80 mt-8">
     <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#75664B]">
       <span>LU Previous Question Papers • Student Archive</span>
-      <a href="mailto:music.area32@gmail.com?subject=LU%20Question%20Paper%20Query" class="text-[#8C5A1B] hover:underline font-medium">
-        Contact / Paper Request: music.area32@gmail.com
-      </a>
+      <div class="flex items-center gap-4">
+        <a href="mailto:music.area32@gmail.com?subject=LU%20Question%20Paper%20Query" class="text-[#8C5A1B] hover:underline font-medium">
+          Contact / Paper Request: music.area32@gmail.com
+        </a>
+        <button id="nav-admin" type="button" class="text-[#9C8D70] hover:text-[#734712] font-medium">
+          Admin
+        </button>
+      </div>
     </div>
   </footer>
 
@@ -506,11 +506,93 @@
     </div>
   </div>
 
+  <!-- Request a Paper Modal -->
+  <div id="request-modal" class="fixed inset-0 z-50 hidden bg-[#2C2416]/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#FFFEFA] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl border border-[#EDE2C4]">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 class="font-serif-classic text-lg font-bold text-[#2C2416]">Request a Question Paper</h3>
+          <p class="text-xs text-[#75664B] mt-0.5">Fill these details so we can upload the exact paper you need.</p>
+        </div>
+        <button id="req-close-btn" type="button" class="btn-tactile text-xs text-[#5C492B] hover:bg-[#FAF0CC] px-2.5 py-1 rounded-lg">Close</button>
+      </div>
+
+      <form id="request-paper-form" class="space-y-3">
+        <div>
+          <label for="req-subject" class="block text-xs font-semibold text-[#4A3D28] mb-1">Subject Name &amp; Paper Code *</label>
+          <input id="req-subject" type="text" required placeholder="e.g. Operating Systems (CS-501)"
+            class="w-full px-3 py-2 text-xs rounded-xl border border-[#E5D6AC] bg-[#FEFBF0] focus:outline-none focus:ring-2 focus:ring-[#8C5A1B]/30" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="req-course" class="block text-xs font-semibold text-[#4A3D28] mb-1">Course *</label>
+            <select id="req-course" class="w-full px-3 py-2 text-xs rounded-xl border border-[#E5D6AC] bg-[#FEFBF0]">
+              <option value="B.A.">B.A.</option>
+              <option value="B.Sc.">B.Sc.</option>
+              <option value="B.Com.">B.Com.</option>
+              <option value="BCA">BCA</option>
+              <option value="B.Tech">B.Tech</option>
+              <option value="LL.B.">LL.B.</option>
+              <option value="MBA">MBA</option>
+              <option value="M.Sc.">M.Sc.</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="req-semester" class="block text-xs font-semibold text-[#4A3D28] mb-1">Semester *</label>
+            <select id="req-semester" class="w-full px-3 py-2 text-xs rounded-xl border border-[#E5D6AC] bg-[#FEFBF0]">
+              <option value="Sem 1">Sem 1</option>
+              <option value="Sem 2">Sem 2</option>
+              <option value="Sem 3">Sem 3</option>
+              <option value="Sem 4">Sem 4</option>
+              <option value="Sem 5">Sem 5</option>
+              <option value="Sem 6">Sem 6</option>
+              <option value="Sem 7">Sem 7</option>
+              <option value="Sem 8">Sem 8</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="req-year" class="block text-xs font-semibold text-[#4A3D28] mb-1">Exam Year *</label>
+            <select id="req-year" class="w-full px-3 py-2 text-xs rounded-xl border border-[#E5D6AC] bg-[#FEFBF0]">
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+              <option value="2022">2022</option>
+              <option value="Any Year">Any Recent Year</option>
+            </select>
+          </div>
+          <div>
+            <label for="req-pattern" class="block text-xs font-semibold text-[#4A3D28] mb-1">Syllabus Pattern</label>
+            <select id="req-pattern" class="w-full px-3 py-2 text-xs rounded-xl border border-[#E5D6AC] bg-[#FEFBF0]">
+              <option value="NEP 2020">NEP 2020</option>
+              <option value="Old Course">Old Course</option>
+              <option value="Not Sure">Not Sure</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-1 flex gap-2">
+          <button type="submit"
+            class="btn-tactile flex-1 py-2.5 bg-[#8C5A1B] hover:bg-[#734712] text-[#FEFBF0] text-xs font-semibold rounded-xl shadow-xs">
+            Send Request via Email
+          </button>
+          <button id="req-copy-btn" type="button"
+            class="btn-tactile px-3.5 py-2.5 rounded-xl border border-[#E5D6AC] bg-[#FAF0CC] hover:bg-[#F3E2A6] text-[#4A3D28] text-xs font-semibold">
+            Copy Text
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
     const DEFAULT_CONFIG = {
       supabaseUrl: "https://tpkxgwszhlvgdvixwnzj.supabase.co",
-      supabaseAnonKey: "sb_publishable_i7IYyJ2lPN8W2_7NFRGJWA_0j2h_5XY",
-      adminEmail: "chandumesh9517@gmail.com"
+      supabaseAnonKey: "sb_publishable_i7IYyJ2lPN8W2_7NFRGJWA_0j2h_5XY"
     };
 
     const CONFIG_STORAGE_KEY = "papervault_sb_config_v1";
@@ -547,7 +629,7 @@
     let papers = [];
     let pendingFile = null;
     let pendingFileSize = null;
-    let uploadSourceMode = "file";
+    let uploadSourceMode = "file"; // "file" | "link"
     let activeModalPaperId = null;
     let pendingDeleteId = null;
     let adminAuthenticated = false;
@@ -578,7 +660,6 @@
       statTotalDownloads: document.getElementById("stat-total-downloads"),
       modeIndicator: document.getElementById("mode-indicator"),
       adminLoginGate: document.getElementById("admin-login-gate"),
-      sbStatusPill: document.getElementById("sb-status-pill"),
       loginFeedback: document.getElementById("login-feedback"),
       adminLoginForm: document.getElementById("admin-login-form"),
       adminEmail: document.getElementById("admin-email"),
@@ -614,6 +695,17 @@
       deleteModalText: document.getElementById("delete-modal-text"),
       deleteCancelBtn: document.getElementById("delete-cancel-btn"),
       deleteConfirmBtn: document.getElementById("delete-confirm-btn"),
+      btnOpenRequest: document.getElementById("btn-open-request"),
+      btnEmptyRequest: document.getElementById("btn-empty-request"),
+      requestModal: document.getElementById("request-modal"),
+      reqCloseBtn: document.getElementById("req-close-btn"),
+      requestPaperForm: document.getElementById("request-paper-form"),
+      reqSubject: document.getElementById("req-subject"),
+      reqCourse: document.getElementById("req-course"),
+      reqSemester: document.getElementById("req-semester"),
+      reqYear: document.getElementById("req-year"),
+      reqPattern: document.getElementById("req-pattern"),
+      reqCopyBtn: document.getElementById("req-copy-btn"),
       toast: document.getElementById("toast"),
       toastMsg: document.getElementById("toast-msg")
     };
@@ -799,22 +891,12 @@
     }
 
     function renderAdminAuthState() {
-      if (sb) {
-        el.sbStatusPill.textContent = "Supabase Connected";
-        el.sbStatusPill.className = "shrink-0 text-[10px] font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800";
-      } else {
-        el.sbStatusPill.textContent = "Not Connected";
-        el.sbStatusPill.className = "shrink-0 text-[10px] font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800";
-      }
 
-      if (activeConfig.adminEmail && !el.adminEmail.value) {
-        el.adminEmail.value = activeConfig.adminEmail;
-      }
 
       if (adminAuthenticated) {
         el.adminLoginGate.classList.add("hidden");
         el.adminDashboard.classList.remove("hidden");
-        el.adminSessionLabel.textContent = `Signed in as Owner: ${adminEmailLabel}`;
+        el.adminSessionLabel.textContent = `Signed in as Admin`;
       } else {
         el.adminLoginGate.classList.remove("hidden");
         el.adminDashboard.classList.add("hidden");
@@ -886,7 +968,6 @@
 
       el.navStudent.className = view === "student" ? activeCls : idleCls;
       el.navSyllabus.className = view === "syllabus" ? activeCls : idleCls;
-      el.navAdmin.className = view === "admin" ? activeCls : idleCls;
 
       el.viewStudent.classList.toggle("hidden", view !== "student");
       el.viewSyllabus.classList.toggle("hidden", view !== "syllabus");
@@ -962,7 +1043,7 @@
       const password = el.adminPassword.value;
 
       if (!sb) {
-        setLoginFeedback("warn", "Supabase connection failed.");
+        setLoginFeedback("warn", "Service unavailable. Please try again.");
         return;
       }
 
@@ -1034,7 +1115,7 @@
     el.uploadForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!sb || !adminAuthenticated) {
-        showToast("Please sign in to Supabase as Admin first.");
+        showToast("Please sign in as Admin first.");
         return;
       }
       const title = el.upTitle.value.trim();
@@ -1130,7 +1211,41 @@
       if (e.key === "Escape") {
         el.pdfModal.classList.add("hidden");
         el.deleteModal.classList.add("hidden");
+        el.requestModal.classList.add("hidden");
       }
+    });
+
+
+    function buildRequestText() {
+      return `Hello,\n\nPlease upload the following Lucknow University question paper:\n- Subject / Code: ${el.reqSubject.value.trim()}\n- Course: ${el.reqCourse.value}\n- Semester: ${el.reqSemester.value}\n- Exam Year: ${el.reqYear.value}\n- Pattern: ${el.reqPattern.value}\n\nThank you!`;
+    }
+
+    function openRequestModal() {
+      if (el.searchInput.value.trim() && !el.reqSubject.value.trim()) {
+        el.reqSubject.value = el.searchInput.value.trim();
+      }
+      el.requestModal.classList.remove("hidden");
+    }
+
+    el.btnOpenRequest.addEventListener("click", openRequestModal);
+    el.btnEmptyRequest.addEventListener("click", openRequestModal);
+    el.reqCloseBtn.addEventListener("click", () => el.requestModal.classList.add("hidden"));
+
+    el.requestPaperForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const subjectLine = `LU Paper Request: ${el.reqSubject.value.trim()} (${el.reqCourse.value} - ${el.reqSemester.value}, ${el.reqYear.value})`;
+      const bodyText = buildRequestText();
+      window.location.href = `mailto:music.area32@gmail.com?subject=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(bodyText)}`;
+      el.requestModal.classList.add("hidden");
+      showToast("Opening your email app with all details filled!");
+    });
+
+    el.reqCopyBtn.addEventListener("click", () => {
+      const txt = buildRequestText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
+      showToast("Request details copied! Send to music.area32@gmail.com");
     });
 
     async function init() {
@@ -1147,6 +1262,7 @@
           }
         } catch (e) {}
       }
+      if (window.location.hash === "#admin") switchView("admin");
       await fetchPapersFromSupabase();
     }
 
