@@ -1274,9 +1274,14 @@
       applyNightMode(!document.documentElement.classList.contains("night-mode"));
     });
 
-    // CGPA Calculator (LU Official CGPA x 10)
-    el.btnCalcCgpa.addEventListener("click", () => {
-      const val = parseFloat(el.cgpaInput.value);
+    // CGPA Calculator (LU Official CGPA x 10 - live + button + Enter)
+    function calculateCgpa() {
+      const raw = el.cgpaInput.value.trim();
+      if (!raw) {
+        el.cgpaResult.textContent = "Enter your CGPA (0–10) to see indicative percentage & division.";
+        return;
+      }
+      const val = parseFloat(raw);
       if (isNaN(val) || val < 0 || val > 10) {
         el.cgpaResult.textContent = "Please enter a valid CGPA between 0.00 and 10.00.";
         return;
@@ -1288,7 +1293,10 @@
       else if (val >= 4.5) div = "Second Class";
       else if (val >= 3.6) div = "Third Class (Pass for BA/BSc/BCom)";
       el.cgpaResult.innerHTML = `<strong>Indicative Percentage: ${pct}%</strong> &bull; Division: <strong>${div}</strong>`;
-    });
+    }
+    el.btnCalcCgpa.addEventListener("click", calculateCgpa);
+    el.cgpaInput.addEventListener("input", calculateCgpa);
+    el.cgpaInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); calculateCgpa(); } });
 
     // Pomodoro Focus Timer
     let pomoSeconds = 25 * 60;
