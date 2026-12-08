@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chandumesh9517-tech.github.io/lu-question-papers/sitemap.xml
