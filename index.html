@@ -83,7 +83,6 @@
             class="btn-tactile px-3.5 py-1.5 text-xs font-semibold rounded-lg text-[#6E5E42] hover:text-[#2C2416]">
             LU Syllabus
           </button>
-
         </div>
       </div>
     </div>
@@ -285,7 +284,6 @@
               Only your authorized Admin email can sign in to upload or delete PDFs.
             </p>
           </div>
-
         </div>
 
         <div id="login-feedback" class="hidden p-3 rounded-xl text-xs font-medium leading-relaxed border"></div>
@@ -530,6 +528,19 @@
         <input type="hidden" name="access_key" value="119c080d-e454-496e-907d-b95a4a0e1a92" />
         <input type="hidden" name="subject" value="New LU Question Paper Request" />
         <input type="checkbox" name="botcheck" style="display: none;" />
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="req-name" class="block text-xs font-semibold text-[#4A3D28] mb-1">Your Name *</label>
+            <input id="req-name" name="name" type="text" required placeholder="e.g. Rahul Verma"
+              class="w-full px-3 py-2 text-xs rounded-xl border border-[#E5D6AC] bg-[#FEFBF0] focus:outline-none focus:ring-2 focus:ring-[#8C5A1B]/30" />
+          </div>
+          <div>
+            <label for="req-email" class="block text-xs font-semibold text-[#4A3D28] mb-1">Your Email *</label>
+            <input id="req-email" name="email" type="email" required placeholder="you@gmail.com"
+              class="w-full px-3 py-2 text-xs rounded-xl border border-[#E5D6AC] bg-[#FEFBF0] focus:outline-none focus:ring-2 focus:ring-[#8C5A1B]/30" />
+          </div>
+        </div>
 
         <div>
           <label for="req-subject" class="block text-xs font-semibold text-[#4A3D28] mb-1">Subject Name &amp; Paper Code *</label>
@@ -908,8 +919,6 @@
     }
 
     function renderAdminAuthState() {
-
-
       if (adminAuthenticated) {
         el.adminLoginGate.classList.add("hidden");
         el.adminDashboard.classList.remove("hidden");
@@ -1233,7 +1242,9 @@
     });
 
     function buildRequestText() {
-      return `Hello,\n\nPlease upload the following Lucknow University question paper:\n- Subject / Code: ${el.reqSubject.value.trim()}\n- Course: ${el.reqCourse.value}\n- Semester: ${el.reqSemester.value}\n- Exam Year: ${el.reqYear.value}\n- Pattern: ${el.reqPattern.value}\n\nThank you!`;
+      const sName = document.getElementById("req-name").value.trim();
+      const sEmail = document.getElementById("req-email").value.trim();
+      return `Hello,\n\nNew Lucknow University question paper request:\n- Student Name: ${sName}\n- Student Email: ${sEmail}\n- Subject / Code: ${el.reqSubject.value.trim()}\n- Course: ${el.reqCourse.value}\n- Semester: ${el.reqSemester.value}\n- Exam Year: ${el.reqYear.value}\n- Pattern: ${el.reqPattern.value}\n\nThank you!`;
     }
 
     function openRequestModal() {
@@ -1279,9 +1290,9 @@
 
         if (response.ok && data.success) {
           el.reqStatusMsg.className = "text-xs font-medium text-emerald-700";
-          el.reqStatusMsg.textContent = "Request sent! Check music.area32@gmail.com inbox or Spam.";
+          el.reqStatusMsg.textContent = "Request sent! We'll upload this paper soon.";
           el.requestPaperForm.reset();
-          showToast("Paper request sent via email!");
+          showToast("Paper request sent!");
         } else {
           el.reqStatusMsg.className = "text-xs font-medium text-rose-700";
           el.reqStatusMsg.textContent = data.message || "Could not send request. Please try again.";
@@ -1300,7 +1311,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).catch(() => {});
       }
-      showToast("Request details copied! Send to music.area32@gmail.com");
+      showToast("Request details copied!");
     });
 
     async function init() {
